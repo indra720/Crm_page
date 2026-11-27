@@ -6,6 +6,8 @@ import { CRMModules } from '../components/home/CRMModules';
 import { Features } from '../components/home/Features';
 import { Solutions } from '../components/home/Solutions';
 import { ProductTour } from '../components/home/ProductTour';
+import { SalesComparison } from '../components/home/SalesComparison';
+import { SalesCalculator } from '../components/home/SalesCalculator';
 import { Stats } from '../components/home/Stats';
 import { Pricing } from '../components/home/Pricing';
 import { Testimonials } from '../components/home/Testimonials';
@@ -24,6 +26,8 @@ export const Home: React.FC = () => {
         <Features />
         <Solutions />
         <ProductTour />
+        <SalesComparison />
+        <SalesCalculator />
         <Stats />
         <Pricing />
         <Testimonials />

@@ -17,7 +17,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'CRM Modules', href: '#modules', badge: 'All-In-One' },
   { label: 'Pipeline', href: '#tour' },
   { label: 'Features', href: '#features' },
-  { label: 'Solutions', href: '#solutions' },
+  { label: 'ROI Calculator', href: '#calculator' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ];

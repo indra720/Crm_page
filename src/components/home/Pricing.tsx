@@ -18,43 +18,39 @@ export const Pricing: React.FC = () => {
           description="No hidden fees. No complicated multi-tier user taxes. Choose the plan that fits your current stage and scale up anytime."
         />
 
-        {/* Monthly / Annual Toggle */}
-        <div className="mt-10 flex items-center justify-center gap-4">
-          <span
-            className={`text-sm font-semibold cursor-pointer ${
-              !isAnnual ? 'text-[#0F172A]' : 'text-[#64748B]'
-            }`}
-            onClick={() => setIsAnnual(false)}
-          >
-            Monthly Billing
-          </span>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={isAnnual}
-            onClick={() => setIsAnnual(!isAnnual)}
-            className="w-14 h-8 flex items-center bg-[#E2E8F0] rounded-full p-1 cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#0B5FFF]"
-            style={{ backgroundColor: isAnnual ? '#0B5FFF' : '#CBD5E1' }}
-          >
-            <div
-              className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-200 ${
-                isAnnual ? 'translate-x-6' : 'translate-x-0'
+        {/* Monthly / Annual Segmented Toggle (100% Mobile Optimized) */}
+        <div className="mt-8 flex justify-center">
+          <div className="bg-[#E6F0FF] p-1 rounded-xl border border-[#0B5FFF]/20 inline-flex items-center gap-1 shadow-soft-sm">
+            <button
+              type="button"
+              onClick={() => setIsAnnual(false)}
+              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap ${
+                !isAnnual
+                  ? 'bg-white text-[#0F172A] shadow-soft-sm'
+                  : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
-            />
-          </button>
-
-          <span
-            className={`text-sm font-semibold cursor-pointer flex items-center gap-1.5 ${
-              isAnnual ? 'text-[#0F172A]' : 'text-[#64748B]'
-            }`}
-            onClick={() => setIsAnnual(true)}
-          >
-            Annual Billing
-            <span className="text-[11px] font-bold text-[#16A34A] bg-[#DCFCE7] px-2 py-0.5 rounded-full border border-[#16A34A]/20">
-              Save 20%
-            </span>
-          </span>
+            >
+              Monthly Billing
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsAnnual(true)}
+              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap ${
+                isAnnual
+                  ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
+                  : 'text-[#64748B] hover:text-[#0F172A]'
+              }`}
+            >
+              <span>Annual Billing</span>
+              <span
+                className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap ${
+                  isAnnual ? 'bg-white text-[#0B5FFF]' : 'bg-[#DCFCE7] text-[#16A34A]'
+                }`}
+              >
+                Save 20%
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Pricing Cards Grid */}
