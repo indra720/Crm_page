@@ -72,9 +72,16 @@ export const Features: React.FC = () => {
                 <span className="flex items-center gap-1.5 text-[#16A34A]">
                   <CheckCircle className="w-3.5 h-3.5" /> Ready out-of-the-box
                 </span>
-                <span className="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                  Learn more <ArrowRight className="w-3.5 h-3.5" />
-                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('tour');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 hover:underline cursor-pointer focus:outline-none"
+                >
+                  Explore in Tour <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </Card>
           ))}

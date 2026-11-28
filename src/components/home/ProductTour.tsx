@@ -389,8 +389,8 @@ export const ProductTour: React.FC = () => {
                       <p className="text-xs text-[#64748B]">Attention: Marcus Vance, VP Sales</p>
                     </div>
                     <div className="self-start sm:self-auto">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16A34A] bg-[#DCFCE7] px-3 py-1 rounded-full whitespace-nowrap">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Legally Signed (ESIGN Verified)
+                      <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#16A34A] bg-[#DCFCE7] px-2.5 sm:px-3 py-1 rounded-full whitespace-nowrap border border-[#16A34A]/20">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> Legally Signed (ESIGN Verified)
                       </span>
                     </div>
                   </div>

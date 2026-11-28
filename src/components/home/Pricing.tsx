@@ -3,10 +3,12 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { PRICING_PLANS } from '../../data/mockData';
+import { useModals } from '../../context/ModalContext';
 import { Check, ArrowRight, Sparkles } from 'lucide-react';
 
 export const Pricing: React.FC = () => {
   const [isAnnual, setIsAnnual] = useState(true);
+  const { openTrialModal, openDemoModal } = useModals();
 
   return (
     <section id="pricing" className="py-20 bg-white border-t border-[#E2E8F0]">
@@ -123,7 +125,11 @@ export const Pricing: React.FC = () => {
                     className="w-full justify-center"
                     iconRight={<ArrowRight className="w-4 h-4" />}
                     onClick={() => {
-                      alert(`Selected ${plan.name} plan! Starting your 14-day free trial.`);
+                      if (plan.id === 'enterprise') {
+                        openDemoModal();
+                      } else {
+                        openTrialModal(plan.name);
+                      }
                     }}
                   >
                     {plan.ctaText}
@@ -151,7 +157,7 @@ export const Pricing: React.FC = () => {
             variant="navy"
             size="md"
             className="shrink-0"
-            onClick={() => alert('Enterprise sales consultation form opened.')}
+            onClick={openDemoModal}
           >
             Talk to Enterprise Sales
           </Button>

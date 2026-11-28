@@ -1,16 +1,26 @@
 import React, { useState } from 'react';
 import { Button } from '../ui/Button';
-import { ArrowRight, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
+import { useModals } from '../../context/ModalContext';
+import { ArrowRight, CheckCircle2, Sparkles, ShieldCheck, AlertCircle } from 'lucide-react';
 
 export const CTASection: React.FC = () => {
   const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const { openTrialModal } = useModals();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      setSubmitted(true);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.trim() || !emailRegex.test(email)) {
+      setError('Please enter a valid work email address');
+      return;
     }
+    setError('');
+    setSubmitted(true);
+    setTimeout(() => {
+      openTrialModal('Professional');
+    }, 800);
   };
 
   return (
@@ -44,24 +54,35 @@ export const CTASection: React.FC = () => {
               <p className="text-xs text-[#CBD5E1]">Check {email} to launch your 14-day free trial.</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
-              <input
-                type="email"
-                required
-                placeholder="Enter your work email..."
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 px-4 py-3 rounded-xl text-sm bg-white text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#00B2FF]"
-              />
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                iconRight={<ArrowRight className="w-4 h-4" />}
-                className="shadow-glow-primary sm:w-auto"
-              >
-                Start Free Trial
-              </Button>
+            <form onSubmit={handleSubmit} className="space-y-2">
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="email"
+                  placeholder="Enter your work email..."
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (error) setError('');
+                  }}
+                  className={`flex-1 px-4 py-3 rounded-xl text-sm bg-white text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#00B2FF] ${
+                    error ? 'border-2 border-[#EF4444]' : ''
+                  }`}
+                />
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  iconRight={<ArrowRight className="w-4 h-4" />}
+                  className="shadow-glow-primary sm:w-auto"
+                >
+                  Start Free Trial
+                </Button>
+              </div>
+              {error && (
+                <p className="text-xs text-[#FCA5A5] flex items-center justify-center gap-1 font-semibold">
+                  <AlertCircle className="w-3.5 h-3.5" /> {error}
+                </p>
+              )}
             </form>
           )}
         </div>

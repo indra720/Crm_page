@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { FAQS } from '../../data/mockData';
+import { useModals } from '../../context/ModalContext';
 import { ChevronDown } from 'lucide-react';
 
 export const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { openChatWidget } = useModals();
 
   const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -14,10 +16,10 @@ export const FAQ: React.FC = () => {
     <section id="faq" className="py-20 bg-white border-t border-[#E2E8F0]">
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
         <SectionHeader
-          badge="FREQUENTLY ASKED QUESTIONS"
-          title="Got Questions? We Have"
-          highlight="Answers"
-          description="Everything you need to know about Nexus CRM, onboarding, migrations, security, and our 14-day full access free trial."
+          badge="QUESTIONS & ANSWERS"
+          title="Frequently Asked Questions"
+          highlight="About Nexus"
+          description="Everything you need to know about migrating your pipeline data, team onboarding, enterprise security, and our 14-day full access trial."
         />
 
         <div className="mt-12 space-y-4">
@@ -62,16 +64,13 @@ export const FAQ: React.FC = () => {
         {/* Contact Support Link */}
         <div className="mt-10 text-center text-xs sm:text-sm text-[#64748B]">
           Have a question not listed here?{' '}
-          <a
-            href="#contact"
-            className="text-[#0B5FFF] font-bold hover:underline"
-            onClick={(e) => {
-              e.preventDefault();
-              alert('Customer support chat opened! How can we assist you today?');
-            }}
+          <button
+            type="button"
+            onClick={openChatWidget}
+            className="text-[#0B5FFF] font-bold hover:underline inline-flex items-center gap-1 focus:outline-none"
           >
             Chat with our sales engineers
-          </a>
+          </button>
         </div>
       </div>
     </section>

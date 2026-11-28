@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
+import { useModals } from '../../context/ModalContext';
 import {
   TrendingUp,
   Clock,
@@ -15,6 +16,7 @@ export const SalesCalculator: React.FC = () => {
   const [repsCount, setRepsCount] = useState<number>(8);
   const [avgDealSize, setAvgDealSize] = useState<number>(12500);
   const [dealsPerMonth, setDealsPerMonth] = useState<number>(4);
+  const { openTrialModal } = useModals();
 
   // Calculations based on 34% average win-rate boost & 3.5 hrs saved per rep per week
   const monthlyRevenue = repsCount * avgDealSize * dealsPerMonth;
@@ -171,10 +173,7 @@ export const SalesCalculator: React.FC = () => {
                     size="md"
                     className="w-full justify-center shadow-soft-sm"
                     iconRight={<ArrowRight className="w-4 h-4" />}
-                    onClick={() => {
-                      const el = document.getElementById('pricing');
-                      el?.scrollIntoView({ behavior: 'smooth' });
-                    }}
+                    onClick={() => openTrialModal('Professional')}
                   >
                     Unlock This Revenue with Free Trial
                   </Button>

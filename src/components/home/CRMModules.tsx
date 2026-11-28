@@ -3,6 +3,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { CRM_MODULES } from '../../data/mockData';
+import { useModals } from '../../context/ModalContext';
 import {
   UserPlus,
   Kanban,
@@ -20,6 +21,7 @@ import {
 export const CRMModules: React.FC = () => {
   const [activeModuleId, setActiveModuleId] = useState(CRM_MODULES[0].id);
   const activeModule = CRM_MODULES.find((m) => m.id === activeModuleId) || CRM_MODULES[0];
+  const { openTrialModal } = useModals();
 
   const getModuleIcon = (iconName: string, isSelected: boolean) => {
     const colorClass = isSelected ? 'text-white' : 'text-[#0B5FFF]';
@@ -128,10 +130,7 @@ export const CRMModules: React.FC = () => {
                     variant="navy"
                     size="md"
                     iconRight={<ArrowRight className="w-4 h-4" />}
-                    onClick={() => {
-                      const el = document.getElementById('pricing');
-                      el?.scrollIntoView({ behavior: 'smooth' });
-                    }}
+                    onClick={() => openTrialModal('Professional')}
                   >
                     Try {activeModule.title.split('&')[0]} in Free Trial
                   </Button>
@@ -148,7 +147,7 @@ export const CRMModules: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B5FFF] tracking-tight leading-tight">
+                  <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B5FFF] tracking-tight leading-tight whitespace-nowrap">
                     {activeModule.metrics.value}
                   </div>
                   <div className="text-sm font-bold text-[#0F172A]">

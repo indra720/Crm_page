@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { HERO_MOCK_DEALS, MOCK_LEADS, REP_LEADERBOARD } from '../../data/mockData';
+import { useModals } from '../../context/ModalContext';
 import {
   ArrowRight,
   Play,
@@ -29,6 +30,22 @@ import {
 export const Hero: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'pipeline' | 'leads' | 'dialer' | 'leaderboard'>('pipeline');
   const [callDuration, setCallDuration] = useState('02:45');
+  const [searchQuery, setSearchQuery] = useState('');
+  const { openTrialModal } = useModals();
+
+  const filteredDeals = HERO_MOCK_DEALS.filter(
+    (d) =>
+      d.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      d.contact.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      d.tag.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const filteredLeads = MOCK_LEADS.filter(
+    (l) =>
+      l.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      l.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      l.title.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <section id="home" className="relative pt-24 pb-14 md:pt-32 md:pb-20 overflow-hidden bg-grid-pattern">
@@ -47,7 +64,7 @@ export const Hero: React.FC = () => {
                 icon={<ShieldCheck className="w-3.5 h-3.5 text-[#0B5FFF]" />}
                 className="animate-in fade-in duration-300"
               >
-                THE SMARTER WAY TO MANAGE CUSTOMERS
+                HIGH-VELOCITY SALES CRM
               </Badge>
             </div>
 
@@ -74,7 +91,7 @@ export const Hero: React.FC = () => {
 
             {/* Description */}
             <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Manage your contacts, track leads, close deals, and build stronger customer relationships — all from one powerful CRM platform.
+              Manage your contacts, track deals through custom pipeline stages, auto-log calls and emails, and hit your revenue targets — all from one intuitive CRM built specifically for sales teams.
             </p>
 
             {/* CTA buttons */}
@@ -84,10 +101,7 @@ export const Hero: React.FC = () => {
                 size="lg"
                 iconRight={<ArrowRight className="w-4 h-4" />}
                 className="w-full sm:w-auto shadow-glow-primary"
-                onClick={() => {
-                  const el = document.getElementById('pricing');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => openTrialModal('Starter')}
               >
                 Start Free Today
               </Button>
@@ -290,9 +304,10 @@ export const Hero: React.FC = () => {
                       <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
-                        readOnly
-                        value="Filter leads, deals, reps..."
-                        className="w-full pl-8 pr-2 py-1 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg focus:outline-none text-[#0F172A]"
+                        placeholder="Search deals, leads..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full pl-8 pr-2 py-1 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0B5FFF] text-[#0F172A]"
                       />
                     </div>
 
@@ -319,7 +334,11 @@ export const Hero: React.FC = () => {
                         </button>
                       </div>
 
-                      <button className="bg-[#0A1F6B] text-white text-xs px-2.5 py-1 rounded-lg hover:bg-[#142E8C] transition-colors flex items-center gap-1 font-semibold">
+                      <button
+                        type="button"
+                        onClick={() => openTrialModal('Starter')}
+                        className="bg-[#0A1F6B] text-white text-xs px-2.5 py-1 rounded-lg hover:bg-[#142E8C] transition-colors flex items-center gap-1 font-semibold"
+                      >
                         <Plus className="w-3.5 h-3.5" />
                         <span className="hidden sm:inline">Add Lead</span>
                       </button>
@@ -374,46 +393,52 @@ export const Hero: React.FC = () => {
                       </div>
 
                       <div className="space-y-1.5">
-                        {HERO_MOCK_DEALS.map((deal) => (
-                          <div
-                            key={deal.id}
-                            className="flex items-center justify-between p-2 rounded-lg border border-[#E2E8F0] hover:border-[#0B5FFF]/40 hover:bg-[#F3F8FF]/50 transition-all text-xs bg-white"
-                          >
-                            <div className="flex items-center gap-2 min-w-0 flex-1">
-                              <img
-                                src={deal.avatar}
-                                alt={deal.contact}
-                                className="w-6 h-6 rounded-full object-cover border border-[#E2E8F0] shrink-0"
-                              />
-                              <div className="min-w-0 flex-1">
-                                <div className="font-bold text-[#0F172A] truncate text-xs flex items-center gap-1">
-                                  <span className="truncate">{deal.company}</span>
-                                  {deal.daysIdle === 0 && (
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] shrink-0" title="Active today" />
-                                  )}
-                                </div>
-                                <div className="text-[10px] text-[#64748B] truncate">
-                                  {deal.contact} • {deal.tag}
+                        {filteredDeals.length > 0 ? (
+                          filteredDeals.map((deal) => (
+                            <div
+                              key={deal.id}
+                              className="flex items-center justify-between p-2 rounded-lg border border-[#E2E8F0] hover:border-[#0B5FFF]/40 hover:bg-[#F3F8FF]/50 transition-all text-xs bg-white"
+                            >
+                              <div className="flex items-center gap-2 min-w-0 flex-1">
+                                <img
+                                  src={deal.avatar}
+                                  alt={deal.contact}
+                                  className="w-6 h-6 rounded-full object-cover border border-[#E2E8F0] shrink-0"
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <div className="font-bold text-[#0F172A] truncate text-xs flex items-center gap-1">
+                                    <span className="truncate">{deal.company}</span>
+                                    {deal.daysIdle === 0 && (
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] shrink-0" title="Active today" />
+                                    )}
+                                  </div>
+                                  <div className="text-[10px] text-[#64748B] truncate">
+                                    {deal.contact} • {deal.tag}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
 
-                            <div className="text-right shrink-0 ml-2">
-                              <div className="font-extrabold text-[#0F172A] text-xs">{deal.value}</div>
-                              <span
-                                className={`inline-block text-[9px] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap ${
-                                  deal.stage === 'Won'
-                                    ? 'bg-[#DCFCE7] text-[#16A34A]'
-                                    : deal.stage === 'Negotiation'
-                                    ? 'bg-[#E6F0FF] text-[#0B5FFF]'
-                                    : 'bg-[#FEF3C7] text-[#D97706]'
-                                }`}
-                              >
-                                {deal.stage} ({deal.probability}%)
-                              </span>
+                              <div className="text-right shrink-0 ml-2">
+                                <div className="font-extrabold text-[#0F172A] text-xs">{deal.value}</div>
+                                <span
+                                  className={`inline-block text-[9px] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap ${
+                                    deal.stage === 'Won'
+                                      ? 'bg-[#DCFCE7] text-[#16A34A]'
+                                      : deal.stage === 'Negotiation'
+                                      ? 'bg-[#E6F0FF] text-[#0B5FFF]'
+                                      : 'bg-[#FEF3C7] text-[#D97706]'
+                                  }`}
+                                >
+                                  {deal.stage} ({deal.probability}%)
+                                </span>
+                              </div>
                             </div>
+                          ))
+                        ) : (
+                          <div className="p-4 text-center text-xs text-[#64748B] bg-[#F8FAFC] rounded-lg border border-[#E2E8F0]">
+                            No deals matching "{searchQuery}"
                           </div>
-                        ))}
+                        )}
                       </div>
                     </div>
                   )}
@@ -430,43 +455,49 @@ export const Hero: React.FC = () => {
                       </div>
 
                       <div className="space-y-1.5">
-                        {MOCK_LEADS.map((lead) => (
-                          <div
-                            key={lead.id}
-                            className="p-2 rounded-lg border border-[#E2E8F0] bg-white text-xs flex items-center justify-between hover:border-[#0B5FFF]/30 transition-all"
-                          >
-                            <div className="flex items-center gap-2">
-                              <div className="w-7 h-7 rounded-full bg-[#E6F0FF] text-[#0B5FFF] font-bold flex items-center justify-center text-[10px]">
-                                {lead.name.split(' ').map(n => n[0]).join('')}
+                        {filteredLeads.length > 0 ? (
+                          filteredLeads.map((lead) => (
+                            <div
+                              key={lead.id}
+                              className="p-2 rounded-lg border border-[#E2E8F0] bg-white text-xs flex items-center justify-between hover:border-[#0B5FFF]/30 transition-all"
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className="w-7 h-7 rounded-full bg-[#E6F0FF] text-[#0B5FFF] font-bold flex items-center justify-center text-[10px]">
+                                  {lead.name.split(' ').map(n => n[0]).join('')}
+                                </div>
+                                <div>
+                                  <div className="font-bold text-[#0F172A] flex items-center gap-1.5">
+                                    <span>{lead.name}</span>
+                                    <span className="text-[10px] font-semibold text-[#64748B]">
+                                      ({lead.company})
+                                    </span>
+                                  </div>
+                                  <div className="text-[10px] text-[#64748B]">
+                                    {lead.title} • Rep: {lead.assignedTo}
+                                  </div>
+                                </div>
                               </div>
-                              <div>
-                                <div className="font-bold text-[#0F172A] flex items-center gap-1.5">
-                                  <span>{lead.name}</span>
-                                  <span className="text-[10px] font-semibold text-[#64748B]">
-                                    ({lead.company})
+
+                              <div className="flex items-center gap-2">
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FEF3C7] text-[#D97706]">
+                                  <Flame className="w-3 h-3 text-[#EF4444]" /> {lead.score}
+                                </span>
+                                <div className="text-right">
+                                  <span className="font-bold text-[#0F172A] text-xs block">
+                                    {lead.dealSize}
+                                  </span>
+                                  <span className="text-[9px] text-[#16A34A] font-semibold">
+                                    {lead.status}
                                   </span>
                                 </div>
-                                <div className="text-[10px] text-[#64748B]">
-                                  {lead.title} • Rep: {lead.assignedTo}
-                                </div>
                               </div>
                             </div>
-
-                            <div className="flex items-center gap-2">
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FEF3C7] text-[#D97706]">
-                                <Flame className="w-3 h-3 text-[#EF4444]" /> {lead.score}
-                              </span>
-                              <div className="text-right">
-                                <span className="font-bold text-[#0F172A] text-xs block">
-                                  {lead.dealSize}
-                                </span>
-                                <span className="text-[9px] text-[#16A34A] font-semibold">
-                                  {lead.status}
-                                </span>
-                              </div>
-                            </div>
+                          ))
+                        ) : (
+                          <div className="p-4 text-center text-xs text-[#64748B] bg-[#F8FAFC] rounded-lg border border-[#E2E8F0]">
+                            No leads matching "{searchQuery}"
                           </div>
-                        ))}
+                        )}
                       </div>
                     </div>
                   )}

@@ -3,11 +3,13 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { SOLUTIONS } from '../../data/mockData';
+import { useModals } from '../../context/ModalContext';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export const Solutions: React.FC = () => {
   const [activeSolutionId, setActiveSolutionId] = useState(SOLUTIONS[0].id);
   const activeSolution = SOLUTIONS.find((s) => s.id === activeSolutionId) || SOLUTIONS[0];
+  const { openTrialModal } = useModals();
 
   return (
     <section id="solutions" className="py-20 bg-white border-t border-[#E2E8F0]">
@@ -73,10 +75,7 @@ export const Solutions: React.FC = () => {
                     variant="navy"
                     size="md"
                     iconRight={<ArrowRight className="w-4 h-4" />}
-                    onClick={() => {
-                      const el = document.getElementById('pricing');
-                      el?.scrollIntoView({ behavior: 'smooth' });
-                    }}
+                    onClick={() => openTrialModal('Professional')}
                   >
                     Start Free Trial for this Role
                   </Button>

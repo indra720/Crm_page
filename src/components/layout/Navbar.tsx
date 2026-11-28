@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { NAV_ITEMS } from '../../data/mockData';
 import { Button } from '../ui/Button';
+import { useModals } from '../../context/ModalContext';
 import { Menu, X, ArrowRight, ChevronRight, Sparkles } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const { openAuthModal, openTrialModal } = useModals();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -102,21 +104,19 @@ export const Navbar: React.FC = () => {
 
           {/* Right Action Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <a
-              href="#login"
+            <button
+              type="button"
+              onClick={() => openAuthModal('signin')}
               className="text-sm font-semibold text-[#64748B] hover:text-[#0F172A] px-3.5 py-2 rounded-lg hover:bg-[#F3F8FF] transition-colors"
             >
               Sign In
-            </a>
+            </button>
             {/* Get Started button in Deep Navy #0A1F6B as strictly required */}
             <Button
               variant="navy"
               size="sm"
               iconRight={<ArrowRight className="w-4 h-4" />}
-              onClick={() => {
-                const el = document.getElementById('pricing');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => openTrialModal('Professional')}
             >
               Get Started
             </Button>
@@ -128,10 +128,7 @@ export const Navbar: React.FC = () => {
               variant="navy"
               size="sm"
               className="text-xs px-2.5 py-1 h-7 sm:h-8 font-bold hidden sm:inline-flex"
-              onClick={() => {
-                const el = document.getElementById('pricing');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => openTrialModal('Professional')}
             >
               Get Started
             </Button>
@@ -171,21 +168,23 @@ export const Navbar: React.FC = () => {
             ))}
 
             <div className="pt-4 mt-2 border-t border-[#E2E8F0] space-y-2">
-              <a
-                href="#login"
-                onClick={() => setMobileMenuOpen(false)}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openAuthModal('signin');
+                }}
                 className="w-full flex items-center justify-center py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] border border-[#E2E8F0] hover:bg-[#F3F8FF]"
               >
                 Sign In
-              </a>
+              </button>
               <Button
                 variant="navy"
                 size="md"
                 className="w-full justify-center"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  const el = document.getElementById('pricing');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+                  openTrialModal('Professional');
                 }}
               >
                 Get Started Free
