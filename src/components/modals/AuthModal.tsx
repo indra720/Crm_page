@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { useModals } from '../../context/ModalContext';
 import { Button } from '../ui/Button';
 import { X, Mail, Lock, User, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -76,7 +77,10 @@ export const AuthModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 450, damping: 32 }}
         className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -114,29 +118,39 @@ export const AuthModal: React.FC = () => {
           </div>
         ) : (
           <div className="p-6 sm:p-8 space-y-6">
-            {/* Tab Switcher */}
-            <div className="flex bg-[#F1F5F9] p-1 rounded-xl">
+            {/* Tab Switcher with sliding pill */}
+            <div className="flex bg-[#F1F5F9] p-1 rounded-xl relative">
               <button
                 type="button"
                 onClick={() => openAuthModal('signin')}
-                className={`flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all ${
-                  authMode === 'signin'
-                    ? 'bg-white text-[#0F172A] shadow-soft-sm'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                className={`relative flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors active:scale-[0.98] ${
+                  authMode === 'signin' ? 'text-[#0F172A]' : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
-                Sign In
+                {authMode === 'signin' && (
+                  <motion.div
+                    layoutId="auth-tab-pill"
+                    className="absolute inset-0 bg-white rounded-lg shadow-soft-sm"
+                    transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                  />
+                )}
+                <span className="relative z-10">Sign In</span>
               </button>
               <button
                 type="button"
                 onClick={() => openAuthModal('signup')}
-                className={`flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all ${
-                  authMode === 'signup'
-                    ? 'bg-white text-[#0F172A] shadow-soft-sm'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                className={`relative flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors active:scale-[0.98] ${
+                  authMode === 'signup' ? 'text-[#0F172A]' : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
-                Create Account
+                {authMode === 'signup' && (
+                  <motion.div
+                    layoutId="auth-tab-pill"
+                    className="absolute inset-0 bg-white rounded-lg shadow-soft-sm"
+                    transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                  />
+                )}
+                <span className="relative z-10">Create Account</span>
               </button>
             </div>
 
@@ -304,7 +318,7 @@ export const AuthModal: React.FC = () => {
             </form>
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
@@ -22,30 +23,41 @@ export const Pricing: React.FC = () => {
 
         {/* Monthly / Annual Segmented Toggle (100% Mobile Optimized) */}
         <div className="mt-8 flex justify-center">
-          <div className="bg-[#E6F0FF] p-1 rounded-xl border border-[#0B5FFF]/20 inline-flex items-center gap-1 shadow-soft-sm">
+          <div className="bg-[#E6F0FF] p-1.5 rounded-2xl border border-[#0B5FFF]/20 inline-flex items-center gap-1 shadow-soft-sm relative">
             <button
               type="button"
               onClick={() => setIsAnnual(false)}
-              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap ${
-                !isAnnual
-                  ? 'bg-white text-[#0F172A] shadow-soft-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+              className={`relative px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-200 whitespace-nowrap active:scale-[0.97] ${
+                !isAnnual ? 'text-[#0F172A]' : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
             >
-              Monthly Billing
+              {!isAnnual && (
+                <motion.div
+                  layoutId="pricing-active-toggle"
+                  className="absolute inset-0 bg-white rounded-xl shadow-soft-sm"
+                  transition={{ type: 'spring', stiffness: 450, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10">Monthly Billing</span>
             </button>
+
             <button
               type="button"
               onClick={() => setIsAnnual(true)}
-              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap ${
-                isAnnual
-                  ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+              className={`relative px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap active:scale-[0.97] ${
+                isAnnual ? 'text-white' : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
             >
-              <span>Annual Billing</span>
+              {isAnnual && (
+                <motion.div
+                  layoutId="pricing-active-toggle"
+                  className="absolute inset-0 bg-[#0B5FFF] rounded-xl shadow-soft-sm"
+                  transition={{ type: 'spring', stiffness: 450, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10">Annual Billing</span>
               <span
-                className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap ${
+                className={`relative z-10 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap transition-colors ${
                   isAnnual ? 'bg-white text-[#0B5FFF]' : 'bg-[#DCFCE7] text-[#16A34A]'
                 }`}
               >
@@ -90,9 +102,18 @@ export const Pricing: React.FC = () => {
 
                   <div className="mt-6 pb-6 border-b border-[#E2E8F0]">
                     <div className="flex items-baseline gap-1">
-                      <span className="text-4xl font-extrabold text-[#0F172A] tracking-tight">
-                        ${price}
-                      </span>
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={price}
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 4 }}
+                          transition={{ duration: 0.15, ease: 'easeOut' }}
+                          className="text-4xl font-extrabold text-[#0F172A] tracking-tight inline-block"
+                        >
+                          ${price}
+                        </motion.span>
+                      </AnimatePresence>
                       <span className="text-xs font-semibold text-[#64748B]">
                         / user / month
                       </span>

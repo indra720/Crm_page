@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { HERO_MOCK_DEALS, MOCK_LEADS, REP_LEADERBOARD } from '../../data/mockData';
@@ -184,15 +185,15 @@ export const Hero: React.FC = () => {
             {/* Browser Window Frame */}
             <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-soft-xl overflow-hidden transition-all duration-300 hover:shadow-2xl">
               {/* Browser Header Bar */}
-              <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] px-4 py-2.5 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#EF4444]/80 inline-block"></span>
-                  <span className="w-3 h-3 rounded-full bg-[#F59E0B]/80 inline-block"></span>
-                  <span className="w-3 h-3 rounded-full bg-[#10B981]/80 inline-block"></span>
+              <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#EF4444]/80 inline-block"></span>
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#F59E0B]/80 inline-block"></span>
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#10B981]/80 inline-block"></span>
                 </div>
 
-                <div className="flex items-center gap-2 bg-white border border-[#E2E8F0] px-2.5 py-1 rounded-md text-[11px] sm:text-xs text-[#64748B] flex-1 max-w-[200px] sm:max-w-[240px] justify-center mx-2">
-                  <span className="w-2 h-2 rounded-full bg-[#16A34A] inline-block shrink-0"></span>
+                <div className="flex items-center gap-1.5 bg-white border border-[#E2E8F0] px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-xs text-[#64748B] flex-1 max-w-[150px] sm:max-w-[240px] justify-center min-w-0">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#16A34A] inline-block shrink-0"></span>
                   <span className="truncate">app.nexus-crm.com/{activeTab}</span>
                 </div>
 
@@ -200,7 +201,7 @@ export const Hero: React.FC = () => {
                   <span className="hidden md:inline font-semibold text-[#16A34A] bg-[#DCFCE7] px-2 py-0.5 rounded-full text-[10px]">
                     Live Synced
                   </span>
-                  <div className="w-6 h-6 rounded-full bg-[#0B5FFF] text-white flex items-center justify-center font-bold text-[10px]">
+                  <div className="w-6 h-6 rounded-full bg-[#0B5FFF] text-white flex items-center justify-center font-bold text-[10px] shrink-0 shadow-sm">
                     NC
                   </div>
                 </div>
@@ -217,54 +218,82 @@ export const Hero: React.FC = () => {
                   <div className="space-y-1">
                     <button
                       onClick={() => setActiveTab('pipeline')}
-                      className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left ${
+                      className={`w-full relative flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 text-left active:scale-[0.98] ${
                         activeTab === 'pipeline'
-                          ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
+                          ? 'text-white shadow-soft-sm'
                           : 'text-[#64748B] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A]'
                       }`}
                     >
-                      <Layers className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">Deals Pipeline</span>
+                      {activeTab === 'pipeline' && (
+                        <motion.div
+                          layoutId="hero-sidebar-active"
+                          className="absolute inset-0 bg-[#0B5FFF] rounded-lg shadow-sm"
+                          transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                        />
+                      )}
+                      <Layers className="w-3.5 h-3.5 shrink-0 relative z-10" />
+                      <span className="truncate relative z-10">Deals Pipeline</span>
                     </button>
 
                     <button
                       onClick={() => setActiveTab('leads')}
-                      className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left ${
+                      className={`w-full relative flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 text-left active:scale-[0.98] ${
                         activeTab === 'leads'
-                          ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
+                          ? 'text-white shadow-soft-sm'
                           : 'text-[#64748B] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A]'
                       }`}
                     >
-                      <UserCheck className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">Leads & Scoring</span>
-                      <span className="ml-auto text-[9px] bg-[#DCFCE7] text-[#16A34A] px-1 rounded font-bold">
+                      {activeTab === 'leads' && (
+                        <motion.div
+                          layoutId="hero-sidebar-active"
+                          className="absolute inset-0 bg-[#0B5FFF] rounded-lg shadow-sm"
+                          transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                        />
+                      )}
+                      <UserCheck className="w-3.5 h-3.5 shrink-0 relative z-10" />
+                      <span className="truncate relative z-10">Leads & Scoring</span>
+                      <span className="ml-auto text-[9px] bg-[#DCFCE7] text-[#16A34A] px-1 rounded font-bold relative z-10">
                         Hot
                       </span>
                     </button>
 
                     <button
                       onClick={() => setActiveTab('dialer')}
-                      className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left ${
+                      className={`w-full relative flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 text-left active:scale-[0.98] ${
                         activeTab === 'dialer'
-                          ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
+                          ? 'text-white shadow-soft-sm'
                           : 'text-[#64748B] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A]'
                       }`}
                     >
-                      <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">VoIP Dialer</span>
-                      <span className="ml-auto w-2 h-2 rounded-full bg-[#16A34A] animate-ping" />
+                      {activeTab === 'dialer' && (
+                        <motion.div
+                          layoutId="hero-sidebar-active"
+                          className="absolute inset-0 bg-[#0B5FFF] rounded-lg shadow-sm"
+                          transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                        />
+                      )}
+                      <PhoneCall className="w-3.5 h-3.5 shrink-0 relative z-10" />
+                      <span className="truncate relative z-10">VoIP Dialer</span>
+                      <span className="ml-auto w-2 h-2 rounded-full bg-[#16A34A] animate-ping relative z-10" />
                     </button>
 
                     <button
                       onClick={() => setActiveTab('leaderboard')}
-                      className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left ${
+                      className={`w-full relative flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 text-left active:scale-[0.98] ${
                         activeTab === 'leaderboard'
-                          ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
+                          ? 'text-white shadow-soft-sm'
                           : 'text-[#64748B] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A]'
                       }`}
                     >
-                      <BarChart3 className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">Leaderboard</span>
+                      {activeTab === 'leaderboard' && (
+                        <motion.div
+                          layoutId="hero-sidebar-active"
+                          className="absolute inset-0 bg-[#0B5FFF] rounded-lg shadow-sm"
+                          transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                        />
+                      )}
+                      <BarChart3 className="w-3.5 h-3.5 shrink-0 relative z-10" />
+                      <span className="truncate relative z-10">Leaderboard</span>
                     </button>
                   </div>
 
@@ -299,48 +328,49 @@ export const Hero: React.FC = () => {
                 {/* Main Viewport (9 cols desktop, 12 cols mobile) */}
                 <div className="col-span-12 sm:col-span-9 p-4 space-y-3.5 bg-white">
                   {/* Top CRM Toolbar: Search, Filters, New Deal */}
-                  <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
-                    <div className="relative flex-1 max-w-[220px]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
+                    <div className="relative w-full sm:max-w-[220px]">
                       <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         placeholder="Search deals, leads..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-8 pr-2 py-1 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0B5FFF] text-[#0F172A]"
+                        className="w-full pl-8 pr-2 py-1.5 sm:py-1 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0B5FFF] text-[#0F172A]"
                       />
                     </div>
 
-                    <div className="flex items-center gap-1.5">
-                      {/* Mobile tab pill selector */}
-                      <div className="flex sm:hidden bg-[#F3F8FF] p-0.5 rounded-lg text-[10px]">
-                        <button
-                          onClick={() => setActiveTab('pipeline')}
-                          className={`px-1.5 py-0.5 rounded ${activeTab === 'pipeline' ? 'bg-[#0B5FFF] text-white' : 'text-[#64748B]'}`}
-                        >
-                          Pipeline
-                        </button>
-                        <button
-                          onClick={() => setActiveTab('leads')}
-                          className={`px-1.5 py-0.5 rounded ${activeTab === 'leads' ? 'bg-[#0B5FFF] text-white' : 'text-[#64748B]'}`}
-                        >
-                          Leads
-                        </button>
-                        <button
-                          onClick={() => setActiveTab('dialer')}
-                          className={`px-1.5 py-0.5 rounded ${activeTab === 'dialer' ? 'bg-[#0B5FFF] text-white' : 'text-[#64748B]'}`}
-                        >
-                          Dialer
-                        </button>
+                    <div className="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto">
+                      {/* Mobile tab pill selector with layoutId spring */}
+                      <div className="flex sm:hidden bg-[#F3F8FF] p-0.5 rounded-lg text-[10px] border border-[#E2E8F0]">
+                        {(['pipeline', 'leads', 'dialer'] as const).map((tab) => (
+                          <button
+                            key={tab}
+                            type="button"
+                            onClick={() => setActiveTab(tab)}
+                            className={`relative px-2.5 py-1 rounded font-semibold capitalize transition-colors duration-150 active:scale-[0.96] ${
+                              activeTab === tab ? 'text-white' : 'text-[#64748B]'
+                            }`}
+                          >
+                            {activeTab === tab && (
+                              <motion.div
+                                layoutId="hero-mobile-tab-pill"
+                                className="absolute inset-0 bg-[#0B5FFF] rounded shadow-sm"
+                                transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                              />
+                            )}
+                            <span className="relative z-10">{tab}</span>
+                          </button>
+                        ))}
                       </div>
 
                       <button
                         type="button"
                         onClick={() => openTrialModal('Starter')}
-                        className="bg-[#0A1F6B] text-white text-xs px-2.5 py-1 rounded-lg hover:bg-[#142E8C] transition-colors flex items-center gap-1 font-semibold"
+                        className="bg-[#0A1F6B] text-white text-xs px-2.5 py-1 rounded-lg hover:bg-[#142E8C] transition-colors flex items-center gap-1 font-semibold shrink-0"
                       >
                         <Plus className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">Add Lead</span>
+                        <span>Add Lead</span>
                       </button>
                     </div>
                   </div>
@@ -377,8 +407,16 @@ export const Hero: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* TAB 1: Deals Pipeline (Kanban) */}
-                  {activeTab === 'pipeline' && (
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeTab}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      {/* TAB 1: Deals Pipeline (Kanban) */}
+                      {activeTab === 'pipeline' && (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-xs font-semibold text-[#0F172A] gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
@@ -610,6 +648,8 @@ export const Hero: React.FC = () => {
                       </div>
                     </div>
                   )}
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
             </div>

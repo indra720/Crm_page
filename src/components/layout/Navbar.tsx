@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_ITEMS } from '../../data/mockData';
 import { Button } from '../ui/Button';
 import { useModals } from '../../context/ModalContext';
@@ -145,54 +146,62 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[#E2E8F0] bg-white shadow-soft-lg animate-in slide-in-from-top-2 duration-200">
-          <div className="px-4 pt-3 pb-6 space-y-1">
-            <div className="pb-3 mb-2 border-b border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B]">
-              <span>Navigation Menu</span>
-              <span className="flex items-center gap-1 text-[#0B5FFF] font-semibold">
-                <Sparkles className="w-3.5 h-3.5" /> High-Performance CRM
-              </span>
-            </div>
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-base font-medium text-[#0F172A] hover:bg-[#E6F0FF] hover:text-[#0B5FFF] transition-colors"
-              >
-                <span>{item.label}</span>
-                <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
-              </a>
-            ))}
+      {/* Mobile Drawer Navigation with Slow In, Slow Out easing */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden border-b border-[#E2E8F0] bg-white shadow-soft-lg overflow-hidden"
+          >
+            <div className="px-4 pt-3 pb-6 space-y-1">
+              <div className="pb-3 mb-2 border-b border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B]">
+                <span>Navigation Menu</span>
+                <span className="flex items-center gap-1 text-[#0B5FFF] font-semibold">
+                  <Sparkles className="w-3.5 h-3.5" /> High-Performance CRM
+                </span>
+              </div>
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-base font-medium text-[#0F172A] hover:bg-[#E6F0FF] hover:text-[#0B5FFF] transition-colors active:scale-[0.98]"
+                >
+                  <span>{item.label}</span>
+                  <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
+                </a>
+              ))}
 
-            <div className="pt-4 mt-2 border-t border-[#E2E8F0] space-y-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openAuthModal('signin');
-                }}
-                className="w-full flex items-center justify-center py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] border border-[#E2E8F0] hover:bg-[#F3F8FF]"
-              >
-                Sign In
-              </button>
-              <Button
-                variant="navy"
-                size="md"
-                className="w-full justify-center"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openTrialModal('Professional');
-                }}
-              >
-                Get Started Free
-              </Button>
+              <div className="pt-4 mt-2 border-t border-[#E2E8F0] space-y-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openAuthModal('signin');
+                  }}
+                  className="w-full flex items-center justify-center py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] border border-[#E2E8F0] hover:bg-[#F3F8FF] active:scale-[0.98] transition-all"
+                >
+                  Sign In
+                </button>
+                <Button
+                  variant="navy"
+                  size="md"
+                  className="w-full justify-center"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openTrialModal('Professional');
+                  }}
+                >
+                  Get Started Free
+                </Button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

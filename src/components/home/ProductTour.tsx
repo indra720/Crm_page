@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Card } from '../ui/Card';
 import {
@@ -30,73 +31,53 @@ export const ProductTour: React.FC = () => {
         {/* Tab Controls */}
         <div className="mt-12 flex justify-center">
           <div className="bg-white p-1.5 rounded-2xl border border-[#E2E8F0] shadow-soft-sm inline-flex flex-wrap justify-center gap-1">
-            <button
-              onClick={() => setTourTab('pipeline')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                tourTab === 'pipeline'
-                  ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F3F8FF]'
-              }`}
-            >
-              <Layers className="w-4 h-4" />
-              <span>Visual Pipeline</span>
-            </button>
+            {[
+              { id: 'pipeline', label: 'Visual Pipeline', icon: Layers },
+              { id: 'contact', label: 'Contact 360°', icon: Users },
+              { id: 'workflow', label: 'Automations', icon: Workflow },
+              { id: 'quotes', label: 'Quotes & CPQ', icon: FileText },
+              { id: 'forecast', label: 'AI Forecast', icon: TrendingUp },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isSelected = tourTab === tab.id;
 
-            <button
-              onClick={() => setTourTab('contact')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                tourTab === 'contact'
-                  ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F3F8FF]'
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              <span>Contact 360°</span>
-            </button>
-
-            <button
-              onClick={() => setTourTab('workflow')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                tourTab === 'workflow'
-                  ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F3F8FF]'
-              }`}
-            >
-              <Workflow className="w-4 h-4" />
-              <span>Automations</span>
-            </button>
-
-            <button
-              onClick={() => setTourTab('quotes')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                tourTab === 'quotes'
-                  ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F3F8FF]'
-              }`}
-            >
-              <FileText className="w-4 h-4" />
-              <span>Quotes & CPQ</span>
-            </button>
-
-            <button
-              onClick={() => setTourTab('forecast')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                tourTab === 'forecast'
-                  ? 'bg-[#0B5FFF] text-white shadow-soft-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F3F8FF]'
-              }`}
-            >
-              <TrendingUp className="w-4 h-4" />
-              <span>AI Forecast</span>
-            </button>
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setTourTab(tab.id as any)}
+                  className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-200 active:scale-[0.97] ${
+                    isSelected ? 'text-white' : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F3F8FF]'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.div
+                      layoutId="tour-active-pill"
+                      className="absolute inset-0 bg-[#0B5FFF] rounded-xl shadow-soft-sm"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    />
+                  )}
+                  <Icon className="w-4 h-4 relative z-10 shrink-0" />
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Tour Display Frame */}
         <div className="mt-8">
           <Card className="p-4 sm:p-8 bg-white border border-[#E2E8F0] shadow-soft-xl rounded-2xl overflow-hidden">
-            {/* TAB 1: Visual Pipeline */}
-            {tourTab === 'pipeline' && (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={tourTab}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {/* TAB 1: Visual Pipeline */}
+                {tourTab === 'pipeline' && (
               <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
                   <div>
@@ -461,6 +442,8 @@ export const ProductTour: React.FC = () => {
                 </div>
               </div>
             )}
+              </motion.div>
+            </AnimatePresence>
           </Card>
         </div>
       </div>

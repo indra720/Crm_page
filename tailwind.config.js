@@ -61,6 +61,14 @@ export default {
         '2xl': '1.125rem',
         '3xl': '1.5rem',
       },
+      transitionTimingFunction: {
+        'snappy': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+      transitionDuration: {
+        '180': '180ms',
+        '220': '220ms',
+      },
     },
   },
   plugins: [],

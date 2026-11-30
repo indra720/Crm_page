@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useModals } from '../../context/ModalContext';
 import { Button } from '../ui/Button';
 import { X, Calendar, Mail, User, Building, Phone, CheckCircle2, ArrowRight } from 'lucide-react';
@@ -42,7 +43,10 @@ export const DemoModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 450, damping: 32 }}
         className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -193,7 +197,7 @@ export const DemoModal: React.FC = () => {
             </div>
           </form>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 };

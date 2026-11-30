@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useModals } from '../../context/ModalContext';
 import { MessageSquare, X, Send, Bot, User } from 'lucide-react';
 
@@ -67,8 +68,15 @@ export const ChatWidget: React.FC = () => {
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end">
       {/* Expanded Chat Drawer */}
-      {chatWidgetOpen && (
-        <div className="mb-3 w-[340px] sm:w-[380px] bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden flex flex-col h-[460px] animate-in slide-in-from-bottom-5 duration-200">
+      <AnimatePresence>
+        {chatWidgetOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 30 }}
+            className="mb-3 w-[calc(100vw-2.5rem)] sm:w-[380px] max-w-[380px] bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden flex flex-col h-[460px]"
+          >
           {/* Header */}
           <div className="bg-[#0A1F6B] text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -154,8 +162,9 @@ export const ChatWidget: React.FC = () => {
               <Send className="w-4 h-4" />
             </button>
           </form>
-        </div>
+        </motion.div>
       )}
+    </AnimatePresence>
 
       {/* Floating Toggle Button */}
       <button

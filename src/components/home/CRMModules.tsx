@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
@@ -58,7 +59,7 @@ export const CRMModules: React.FC = () => {
               <button
                 key={mod.id}
                 onClick={() => setActiveModuleId(mod.id)}
-                className={`flex flex-col items-center text-center p-3 rounded-xl border transition-all duration-200 group ${
+                className={`flex flex-col items-center text-center p-3 rounded-xl border transition-all duration-200 group active:scale-[0.96] ${
                   isSelected
                     ? 'bg-[#0B5FFF] text-white border-[#0B5FFF] shadow-soft-md scale-[1.02]'
                     : 'bg-[#F8FAFC] text-[#0F172A] border-[#E2E8F0] hover:bg-[#E6F0FF] hover:border-[#0B5FFF]/40'
@@ -84,10 +85,18 @@ export const CRMModules: React.FC = () => {
 
         {/* Active Module Detailed View */}
         <div className="mt-8">
-          <Card className="p-6 sm:p-10 lg:p-12 border border-[#E2E8F0] bg-gradient-to-br from-white via-[#F8FAFC] to-[#F3F8FF] shadow-soft-lg">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Column: Details & Key Features (7 cols) */}
-              <div className="lg:col-span-7 space-y-6">
+          <Card className="p-6 sm:p-10 lg:p-12 border border-[#E2E8F0] bg-gradient-to-br from-white via-[#F8FAFC] to-[#F3F8FF] shadow-soft-lg overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeModule.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+              >
+                {/* Left Column: Details & Key Features (7 cols) */}
+                <div className="lg:col-span-7 space-y-6">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E6F0FF] text-[#0B5FFF] border border-[#0B5FFF]/20 mb-3">
                     <Sparkles className="w-3.5 h-3.5" />
@@ -165,8 +174,9 @@ export const CRMModules: React.FC = () => {
                     <span className="bg-[#F3F8FF] px-2.5 py-1 rounded-lg border border-[#E2E8F0] whitespace-nowrap">✓ Mobile Ready</span>
                   </div>
                 </div>
-              </div>
-            </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </Card>
         </div>
       </div>
